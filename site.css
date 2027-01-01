@@ -72,8 +72,8 @@ section{padding-block:var(--pad)}
 @keyframes drop{from{transform:translateY(-16%);opacity:0}45%{opacity:1}}
 .blocks .lit{transition:opacity .3s}}
 
-.clients{padding-block:var(--pad) 0}
-.strip{position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 5% 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5% 95%,#0000)}
+.clients{padding-block:clamp(20px,2.2vw,32px);background:var(--blue);border-bottom:6px solid #0B3795}.clients img{filter:brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff)}
+.strip{position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3% 97%,#0000)}
 .belt{display:flex;width:max-content}.belt ul{display:flex;flex:none;gap:clamp(44px,5vw,80px);padding-inline:clamp(22px,2.5vw,40px)}
 .belt li{display:flex;align-items:center;height:72px;flex:none}.belt img{max-width:none;max-height:72px;object-fit:contain}
 @media(prefers-reduced-motion:no-preference){.strip{overflow:hidden}.belt{animation:belt 45s linear infinite}.strip:hover .belt{animation-play-state:paused}@keyframes belt{to{transform:translateX(-33.3333%)}}}
