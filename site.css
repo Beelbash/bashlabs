@@ -237,7 +237,7 @@ fieldset{gap:11px 8px}fieldset label{border:0;min-height:42px;background:#E4EEFF
 .find a strong{color:var(--blue)}.find a .ic{transition:rotate .2s}
 @media(hover:hover) and (pointer:fine){.find a:hover .ic{rotate:-10deg}.find a:hover strong{text-decoration:underline;text-underline-offset:4px}}
 @media(prefers-reduced-motion:reduce){.find a .ic{transition:none}}
-@media(min-width:1400px){.find{grid-template-columns:1fr 1fr;gap:16px}.find>*{grid-template-columns:52px 1fr;column-gap:12px;padding-right:8px}.find .ic{width:52px;height:52px}.find strong{font-size:18px;white-space:nowrap}}
+@media(min-width:1400px){.find{grid-template-columns:1fr 1fr;gap:16px}.find>*{grid-template-columns:52px 1fr;column-gap:12px;padding-right:8px}.find .ic{width:52px;height:52px}.find strong{font-size:18px;white-space:nowrap}.find .place{grid-column:1/-1}.find .place strong{white-space:normal}}.find .place strong{text-wrap:balance}
 @media(min-width:1000px){.reach .sit.jump{width:min(62%,270px);margin-top:30px}}
 /* eight questions make a taller column, so the peeking mascot grows with it */
 @media(min-width:1000px){.faq .peek{width:clamp(320px,31vw,470px);margin-left:0}.faq details{margin-bottom:14px}}
@@ -246,7 +246,7 @@ fieldset{gap:11px 8px}fieldset label{border:0;min-height:42px;background:#E4EEFF
 /* footer: phone and location beside the legal line */
 footer .legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .legal address{display:flex;flex-wrap:wrap;gap:10px 30px;font:600 18px/1.3 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff}
-.legal address>*{display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap}.legal .ic{width:38px;height:38px}
+.legal address>*{display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap}.legal .ic{width:38px;height:38px;flex:none}.legal .place{white-space:normal;max-width:100%}
 .legal a:hover{color:#6FA5FF}
 
 /* AI chat: the mascot leans on a blue block; the panel is the same idea, larger */

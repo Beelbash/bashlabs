@@ -67,8 +67,9 @@ FAQ=[('What do you work on?','Product design, websites, SaaS, branding, motion a
 ('Do you work internationally?','Yes. We are based in Kaduna State, Nigeria, and collaborate with clients and teams worldwide.'),
 ('How do we get started?','Send the project form or call us. Tell us your goals, your timeline and what you need help with, and we will get back to you.')]
 FAQS=''.join(f'<details name="faq"{" open" if not i else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(FAQ))
+ADDR='No. 42B Gobarao Road, Unguwan Rimi GRA, Kaduna, Nigeria'
 # how to reach the studio: shown in both contact sections
-FIND=f'<address class="find"><a href="tel:+2348032617518">{IC("phone")}<span>Call us</span><strong>+234 803 261 7518</strong></a><div>{IC("pin")}<span>Find us in</span><strong>Kaduna State, Nigeria</strong></div></address>'
+FIND=f'<address class="find"><a href="tel:+2348032617518">{IC("phone")}<span>Call us</span><strong>+234 803 261 7518</strong></a><div class="place">{IC("pin")}<span>Find us at</span><strong>{ADDR}</strong></div></address>'
 enq=lambda x:f'''<form class="enq" novalidate>
 <div class="two"><div><label for="{x}f-name">Your name</label><input id="{x}f-name" name="name" autocomplete="name" required><p class="err" id="{x}e-name"></p></div><div><label for="{x}f-email">Email address</label><input id="{x}f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"><p class="err" id="{x}e-email"></p></div></div>
 <fieldset><legend>What can we help with?</legend>{''.join(f'<input type="checkbox" id="{x}n-{k}" name="need" value="{v}"><label for="{x}n-{k}">{v}</label>' for k,v in [('design','Product design'),('web','Web development'),('brand','Branding'),('motion','Motion and content'),('ai','AI and automation'),('other','Something else')])}</fieldset>
@@ -89,14 +90,14 @@ WHY=[('people','You talk to the makers','The four people you meet are the four w
 # AI chat (chat.js): what the assistant knows is taken from the same lists as the pages
 import json
 PHONE='+234 803 261 7518'
-KNOW='\n'.join(['Bash Labs is an independent digital studio in Kaduna State, Nigeria. Tagline: Design. Build. Scale. It works with founders, startups and growing teams worldwide.','Phone: '+PHONE+'. Instagram: bashlabs_. The project form is on the Contact page.',
+KNOW='\n'.join(['Bash Labs is an independent digital studio in Kaduna State, Nigeria. Tagline: Design. Build. Scale. It works with founders, startups and growing teams worldwide.','Address: '+ADDR+'.','Phone: '+PHONE+'. Instagram: bashlabs_. The project form is on the Contact page.',
 'Services: '+' '.join(f'{x[1]}: {x[3]}' for x in S),'Selected work: '+' '.join(f'{x[1]}: {x[3]} ({x[4]})' for x in P),
 'Team: '+'; '.join(f'{html_.unescape(n)}, {html_.unescape(r)} ({html_.unescape(d)})' for _,n,r,d,_h in TEAM),'Tools: Figma, FigJam, Adobe XD, Canva, Spline, Claude, JavaScript, TypeScript, Python, React, Next.js, Node.js, Tailwind CSS.']+['Why choose Bash Labs: '+' '.join(f'{x[1]}: {x[3]}' for x in WHY)]+[f'Q: {q} A: {a}' for q,a in FAQ])
 A=dict(FAQ)
 SHORT=[['why|choose|better|different','You work with the four people who design and build your product, in one team, and we start from the real problem.\\nGO:choose'],['price|cost|how much|budget|quote|charge','It depends on what you need, and I do not have prices here. Tell us about the project and the team will get back to you.\nGO:contact'],
 ['who |team|people|founder|developer',A['Who will work on my project?']+'\nGO:about'],['how long|process|steps|project run|timeline',A['How does a project run?']+'\nGO:contact'],
 ['improve|redesign|existing|already',A['Can you improve a product we already have?']+'\nGO:contact'],['work|portfolio|projects|clients|examples','We have worked on iPacio, LedgerSync, Stack X Group, Bookify, CAPY7 and SkuidPay.\nGO:work'],
-['tool|stack|react|tech|figma',A['What do you build with?']+'\nGO:services'],['where|location|based|address|country|international',A['Do you work internationally?']],
+['tool|stack|react|tech|figma',A['What do you build with?']+'\nGO:services'],['where|location|address|office|visit','We are at '+ADDR+'.\nGO:contact'],['based|country|international|worldwide|abroad',A['Do you work internationally?']],
 ['phone|call|number|contact|email|reach|whatsapp','Call us on '+PHONE+', or send the project form.\nGO:contact'],['start|begin|hire|new project','Send the project form or call us on '+PHONE+'. Tell us your goals, your timeline and what you need help with.\nGO:contact'],
 ['do you do|service|design|build|develop|website|app|brand|motion| ai ','We do product strategy, product and UI/UX design, websites and apps, branding, motion, and AI automation.\nGO:services'],['^(hi|hey|hello|good )','Hello! Ask me about our work, our services or how to start a project.']]
 CHAT=f'''<aside class="chat" aria-label="Chat"><button class="ask" type="button" aria-expanded="false" aria-controls="chat-panel"><img src="img/pose-peek.webp" alt="" width="760" height="492"><span>Ask us</span></button>
@@ -199,7 +200,7 @@ html=f'''<!DOCTYPE html>
 </main>
 <footer><div class="wrap"><div class="ft"><a href="#home" aria-label="Bash Labs home">{LOGO}</a><nav aria-label="Footer"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#choose">Choose us</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.instagram.com/bashlabs_/">Instagram</a></nav></div>
 <p class="tag"><span>Design.</span> <span>Build.</span> <span>Scale.</span></p>
-<div class="legal"><address><a href="tel:+2348032617518">{IC("phone")}+234 803 261 7518</a><span>{IC("pin")}Kaduna State, Nigeria</span></address><p>© 2026 Bash Labs Solutions Services</p></div></div></footer>
+<div class="legal"><address><a href="tel:+2348032617518">{IC("phone")}+234 803 261 7518</a><span class="place">{IC("pin")}{ADDR}</span></address><p>© 2026 Bash Labs Solutions Services</p></div></div></footer>
 {CHAT}
 <script src="site.js"></script><script src="chat.js"></script>
 <script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="motion.js"></script><script src="mascot-art.js"></script><script src="mascot.js"></script><script src="toss.js"></script>
