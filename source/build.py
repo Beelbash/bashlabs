@@ -118,7 +118,11 @@ html=f'''<!DOCTYPE html>
 <title>Bash Labs website</title>
 <meta name="description" content="Bash Labs is an independent digital product studio. We design, build and scale websites, SaaS products, brands and experiences.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#C4E3FF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 0 295 295'%3E%3Cpath fill='%230C1C3F' d='M56 0h142v59H56zM198 59h53v59h-53zM56 118h142v59H56zM198 177h53v59h-53zM108 236h90v59h-90z'/%3E%3Cpath fill='%23206FFC' d='M0 236h56v59H0z'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
