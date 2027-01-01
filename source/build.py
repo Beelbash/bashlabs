@@ -153,7 +153,7 @@ html=f'''<!DOCTYPE html>
 <section class="proc"><div class="wrap">{H('h2','Think big.','Make it real.')}
 <ol>{''.join(f'<li><img src="img/p{i+1}.webp" alt="{a}" width="1000" height="760" loading="lazy"><h3>{n}</h3><p class="role">{r}</p><p>{d}</p></li>' for i,(n,r,d,a) in enumerate(steps))}</ol></div></section>
 <section class="navy made"><div class="wrap duo"><div>{H('h2','Good ideas.','Made real.')}<p class="lead">We are an independent digital studio bringing design, development, branding and practical AI together to create useful, thoughtful products.</p><a class="btn white" href="#about">Get to know us</a></div><img src="img/made.webp" alt="A light bulb, a row of blocks, and the website and app they become" width="1215" height="616" loading="lazy"></div></section>
-<section class="why sky"><div class="wrap duo"><div>{H('h2','Why','choose us?')}<p class="lead">You get a small team that thinks, designs and builds as one.</p><a class="btn" href="#choose">All six reasons</a></div>
+<section class="why sky"><div class="wrap duo"><div>{H('h2','Why','choose us?')}<p class="lead">You get a dedicated team that thinks, designs and builds as one.</p><a class="btn" href="#choose">All six reasons</a></div>
 <ul class="stair">{''.join(f'<li>{IC(k)}<div><h3>{t}</h3><p>{a}</p></div></li>' for k,t,a,_ in WHY[:4])}</ul></div></section>
 <section class="faq"><div class="wrap duo"><div>{H('h2','Got','questions?')}<p class="lead">If yours is not here, ask us directly.</p><a class="btn" href="#contact">Ask a question</a></div><div>
 {FAQS}</div><div class="peek"><img src="img/pose-peek.webp" alt="The Bash Labs mascot peeking over the edge" width="760" height="492" loading="lazy"></div></div></section>
@@ -175,7 +175,7 @@ html=f'''<!DOCTYPE html>
 </div>
 
 <div class="view" data-view="about" hidden>
-<section class="page sky"><div class="wrap"><h1 class="big" tabindex="-1"><span>Small studio.</span> <span class="blue">Big ideas.</span></h1><p class="lead">An independent studio of designers and engineers.</p></div></section>
+<section class="page sky"><div class="wrap"><h1 class="big" tabindex="-1"><span>Focused studio.</span> <span class="blue">Big ideas.</span></h1><p class="lead">An independent studio of designers and engineers.</p></div></section>
 <section class="team"><div class="wrap"><div class="head">{H('h2','Meet','the team.')}<p class="lead">Four people who design, build and look after the work together.</p></div>
 <ul>{''.join(f'<li><div class="pt">{PHOTO[k]}<img class="ini" src="img/{k}.webp" alt="" width="{ini(k)[0]}" height="{ini(k)[1]}"></div><h3>{n}</h3><p class="job">{j}</p><p class="role">{d}</p>{social(k,n,h)}</li>' for k,n,j,d,h in TEAM)}</ul></div></section>
 <section class="founder navy"><div class="wrap duo"><img src="img/bashir.webp" alt="Bashir Ibrahim Sa’idu, Founder and CEO of Bash Labs" width="806" height="1008" loading="lazy"><div>{H('h2','Built with','vision.')}<p class="lead">Bashir Ibrahim Sa’idu founded Bash Labs. A product designer working across fintech, SaaS and AI, Bashir turns complex ideas into digital products that feel effortless.</p><a class="btn white" href="#contact">Work with us</a></div></div></section>
@@ -186,7 +186,7 @@ html=f'''<!DOCTYPE html>
 </div>
 
 <div class="view" data-view="choose" hidden>
-<section class="page sky"><div class="wrap"><h1 class="big" tabindex="-1"><span>Why</span> <span class="blue">choose us?</span></h1><p class="lead">You get a small team that thinks, designs and builds as one.</p></div></section>
+<section class="page sky"><div class="wrap"><h1 class="big" tabindex="-1"><span>Why</span> <span class="blue">choose us?</span></h1><p class="lead">You get a dedicated team that thinks, designs and builds as one.</p></div></section>
 <section class="six"><div class="wrap"><ul>{''.join(f'<li{" class=hot" if k=="target" else ""}>{IC(k)}<div><h2>{t}</h2><p>{d}</p></div></li>' for k,t,_,d in WHY)}</ul></div></section>
 <section class="seen navy"><div class="wrap"><div class="head">{H('h2','See it','in the work.')}<p class="lead">Three products that help people handle money with less effort.</p></div><div class="grid">{''.join(proj(p,0) for p in P if p[0] in ('ledgersync','bookify','skuidpay'))}</div><a class="btn white" href="#work">See all our work</a></div></section>
 {cta('Ready to','choose us?','Tell us what you want to build.','lift')}
